@@ -43,7 +43,7 @@ def CategoryDelete(request, id):
     category = Categories.objects.get(id=id)
     
     if request.method == 'POST':
-        # Handle form submission and delete the category
+        # delete from categories where id=id
         category.delete()
         
         # Redirect to the index page after successful deletion
