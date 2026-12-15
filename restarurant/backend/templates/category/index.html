@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Categories</h3>
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+    <form action="{% url 'category_create' %}" method="GET">
+        <button type="submit">Create Category</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for category in categories %}
+                <tr>
+                    <td>{{ category.title }}</td>
+                    <td>{{ category.status }}</td>
+                    <td><a href="{% url 'category_edit' category.id %}">Edit</a></td>
+                    <td><a href="{% url 'category_delete' category.id %}">Delete</a></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>    
+
+</body>
+</html>
