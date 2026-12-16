@@ -1,52 +1,32 @@
 from django.shortcuts import render
-from .models import Categories
 
-def index(request):
-    #select * from categories
-    categories = Categories.objects.all()
-    return render(request, 'category/index.html', {'categories': categories})
+from .forms import CategoryForm
+from .models import Category
+from django.urls import reverse_lazy
+    
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 
-def CategoryCreate(request):
-    if request.method == 'POST':
-        # Handle form submission and save the category
-        title = request.POST.get('title')
-        
-        # Save the category to the database using ORM
-        #insert into categories(title, status) values(title, true)
-        Categories.objects.create(title=title, status=True)
-        #redirect to the index page after successful creation
-        return render(request, 'category/index.html', {'message': 'Category created successfully!'})
-    
-    return render(request, 'category/create.html')
+class CategoryListView(ListView):
+    model = Category
+    template_name = 'category/index.html'
+    context_object_name = 'categories'
+    paginate_by = 10  # Number of categories to display per page
 
-def CategoryEdit(request, id):
+class CategoryCreateView(CreateView):
+    model = Category
+    template_name = 'category/create.html'
+    form_class = CategoryForm
+    success_url = reverse_lazy('backend:category_index')  # Redirect to the category list after successful creation
 
-    #find the category by id from the database 
-    category = Categories.objects.get(id=id)
-    
-    if request.method == 'POST':
-        # Handle form submission and update the category
-        title = request.POST.get('title')
-        status = request.POST.get('status')
-        
-        # Update the category in the database using ORM
-        category.title = title
-        category.status = status
-        category.save()
-        
-        # Redirect to the index page after successful update
-        return render(request, 'category/index.html', {'message': 'Category updated successfully!'})
-    
-    return render(request, 'category/edit.html', {'category': category})
+class CategoryUpdateView(UpdateView):
+    model = Category
+    template_name = 'category/edit.html'
+    form_class = CategoryForm
+    success_url = reverse_lazy('backend:category_index')  # Redirect to the category list after successful update
 
-def CategoryDelete(request, id):
-    category = Categories.objects.get(id=id)
-    
-    if request.method == 'POST':
-        # delete from categories where id=id
-        category.delete()
-        
-        # Redirect to the index page after successful deletion
-        return render(request, 'category/index.html', {'message': 'Category deleted successfully!'})
-    
-    return render(request, 'category/delete.html', {'cat': category})
+class CategoryDeleteView(DeleteView):
+    model = Category
+    template_name = 'category/delete.html'
+    success_url = reverse_lazy('backend:category_index')  # Redirect to the category list after successful deletion
+
+

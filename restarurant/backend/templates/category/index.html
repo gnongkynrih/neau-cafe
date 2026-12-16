@@ -4,9 +4,7 @@
     {% if message %}
         <p>{{ message }}</p>
     {% endif %}
-    <form action="{% url 'category_create' %}" method="GET">
-        <button type="submit">Create Category</button>
-    </form>
+   <a href="{% url 'backend:category_create' %}">Create New Category</a>
     <table>
         <thead>
             <tr>
@@ -21,8 +19,8 @@
                 <tr>
                     <td>{{ category.title }}</td>
                     <td>{{ category.status }}</td>
-                    <td><a href="{% url 'category_edit' category.id %}">Edit</a></td>
-                    <td><a href="{% url 'category_delete' category.id %}">Delete</a></td>
+                    <td><a href="{% url 'backend:category_edit' category.id %}">Edit</a></td>
+                    <td><a href="{% url 'backend:category_delete' category.id %}">Delete</a></td>
                 </tr>
             {% endfor %}
         </tbody>
