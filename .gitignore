@@ -19,3 +19,5 @@ db.sqlite3
 
 #hide env file
 .env
+
+node_modules/
