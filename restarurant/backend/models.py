@@ -14,3 +14,23 @@ class Category(models.Model):
         verbose_name_plural = "Categories" #tells Django to use "Categories" instead of "Categorys" in the admin interface
         ordering = ['title'] #orders the categories by title in ascending order
 
+    def __str__(self):
+        return self.title
+
+class MenuItem(models.Model):
+    title = models.CharField(max_length=50, unique=True, db_index=True)
+    description = models.TextField(blank=True) #optional field, can be left blank
+    price = models.DecimalField(max_digits=6, decimal_places=2)
+    #cascade means if the category is deleted, all the menu items associated with that category will also be deleted
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='menu_items')
+    available = models.BooleanField(default=True)  # menu item is either available or not
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name_plural = "Menu Items"
+        ordering = ['title']
+        indexes = [
+            models.Index(fields=['title']),  # Index on title for faster lookups
+        ]

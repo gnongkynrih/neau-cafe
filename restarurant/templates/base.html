@@ -3,9 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
     <title>Document</title>
 </head>
-<body>
+<body>  
+    <div class="navbar bg-indigo-500 shadow-sm">
+            <div class="navbar-center hidden lg:flex">
+                <ul class="menu menu-horizontal px-1">
+                <li><a>Item 1</a></li>
+                <li>
+                    <details>
+                    <summary>Admin</summary>
+                    <ul class="p-2 bg-base-100 w-40 z-1">
+                        <li><a href="{% url 'backend:category_index' %}">Category</a></li>
+                        <li><a href="{% url 'backend:menu_item_index' %}">Menu Item</a></li>
+                    </ul>
+                    </details>
+                </li>
+                <li><a>Item 3</a></li>
+                </ul>
+            </div>
+            <div class="navbar-end">
+                <a class="btn">Button</a>
+            </div>
+        </div>
     {% block content %}{% endblock %}
 </body>
 </html>

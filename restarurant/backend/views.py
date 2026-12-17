@@ -1,7 +1,7 @@
 from django.shortcuts import render
 
-from .forms import CategoryForm
-from .models import Category
+from .forms import CategoryForm, MenuItemForm
+from .models import Category,MenuItem
 from django.urls import reverse_lazy
     
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
@@ -29,4 +29,26 @@ class CategoryDeleteView(DeleteView):
     template_name = 'category/delete.html'
     success_url = reverse_lazy('backend:category_index')  # Redirect to the category list after successful deletion
 
+#views for MenuItem
+class MenuItemListView(ListView):
+    model = MenuItem
+    template_name = 'menu_item/index.html'
+    context_object_name = 'menu_items'
+    paginate_by = 1  # Number of menu items to display per page
 
+class MenuItemCreateView(CreateView):
+    model = MenuItem
+    template_name = 'menu_item/create.html'
+    form_class = MenuItemForm
+    success_url = reverse_lazy('backend:menu_item_index')  # Redirect to the menu item list after successful creation
+
+class MenuItemUpdateView(UpdateView):
+    model = MenuItem
+    template_name = 'menu_item/edit.html'
+    form_class = MenuItemForm
+    success_url = reverse_lazy('backend:menu_item_index')  # Redirect to the menu item list after successful update
+
+class MenuItemDeleteView(DeleteView):
+    model = MenuItem
+    template_name = 'menu_item/delete.html'
+    success_url = reverse_lazy('backend:menu_item_index')  # Redirect to the menu item list after successful deletion

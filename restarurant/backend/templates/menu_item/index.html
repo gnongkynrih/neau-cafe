@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h3>Menu Items</h3>
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+    <a href="{% url 'backend:menu_item_create' %}">Create New Menu Item</a>
+    {% if menu_items %}
+        <div class="overflow-x-auto">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                        <th>Available</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for menu_item in menu_items %}
+                        <tr class="hover:bg-base-200">
+                            <td>{{ menu_item.title }}</td>
+                            <td>{{ menu_item.description }}</td>
+                            <td>{{ menu_item.price|floatformat:2 }}</td>
+                            <td>{{ menu_item.category }}</td>
+                            <td>{{ menu_item.available|yesno:"Yes,No" }}</td>
+                            <td><a href="{% url 'backend:menu_item_edit' menu_item.pk %}">Edit</a></td>
+                            <td><a href="{% url 'backend:menu_item_delete' menu_item.pk %}">Delete</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No menu items available.</p>
+    {% endif %}
+    {% if is_paginated %}
+        <div class="pagination">
+            <span class="step-links">
+                {% if page_obj.has_previous %}
+                    <a class="join-item btn btn-outline" href="?page=1">&laquo; first</a>
+                        <a class="join-item btn btn-outline" href="?page={{ page_obj.previous_page_number }}">previous</a>
+                    {% endif %}
+
+                    <span class="current">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+                    </span>
+
+                    {% if page_obj.has_next %}
+                        <a class="join-item btn btn-outline" href="?page={{ page_obj.next_page_number }}">next</a>
+                        <a class="join-item btn btn-outline" href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+                    {% endif %}
+                </span>
+            </div>
+        {% endif %}
+{% endblock %}
